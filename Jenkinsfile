@@ -10,7 +10,7 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'composer install --no-interaction --prefer-dist'
+                bat 'C:\\Users\\ptrus\\composer\\composer install --no-interaction --prefer-dist'
             }
         }
 
