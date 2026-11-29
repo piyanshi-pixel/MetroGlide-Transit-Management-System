@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "C:\\xampp\\php;C:\\Users\\ptrus\\composer;${env.PATH}"
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -10,13 +14,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'C:\\Users\\ptrus\\composer\\composer install --no-interaction --prefer-dist'
+                bat 'composer install --no-interaction --prefer-dist'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'C:\\xampp\\php\\php.exe artisan test'
+                bat 'php artisan test'
             }
         }
     }
