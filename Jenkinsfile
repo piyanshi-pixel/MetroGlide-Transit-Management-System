@@ -16,7 +16,7 @@ pipeline {
 
         stage('Run Tests') {
             steps {
-                bat 'php artisan test'
+                bat 'C:\\xampp\\php\\php.exe artisan test'
             }
         }
     }
